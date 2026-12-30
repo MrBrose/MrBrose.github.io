@@ -7,10 +7,10 @@ const pagesDir = path.resolve("pages");
 
 fs.rmSync(distDir, { recursive: true, force: true });
 fs.mkdirSync(distDir, { recursive: true });
-
 if (fs.existsSync(pagesDir)) {
 	fs.cpSync(pagesDir, distDir, { recursive: true });
 }
+if (fs.existsSync("CNAME")) fs.copyFileSync("CNAME", path.join(distDir, "CNAME"));
 
 for (const dir of ["styles", "scripts", "assets"]) {
 	const srcDir = path.resolve(dir);
