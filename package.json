@@ -1,0 +1,13 @@
+{
+	"name": "mctitles",
+	"private": true,
+	"scripts": {
+		"stage": "node stage-dist.mjs",
+		"preview": "npm run stage && npx serve dist -l 3000",
+		"spellcheck": "cspell ."
+	},
+	"devDependencies": {
+		"cspell": "^8.0.0",
+		"serve": "^14.0.0"
+	}
+}
