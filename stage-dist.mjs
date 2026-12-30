@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import {spawnSync} from "node:child_process";
 
 const distDir = path.resolve("dist");
 const pagesDir = path.resolve("pages");
@@ -98,3 +99,17 @@ const unused = allFiles.filter(name => !used.has(name) && !/\.html$|^(CNAME|\.no
 for (const name of unused) console.warn(`Warning: unused file ${name}`);
 for (const ref of missing) console.warn(`Warning: missing file ${ref}`);
 console.warn(`${unused.length} unused, ${missing.size} missing`);
+
+const cspellEntry = path.resolve("node_modules", "cspell", "bin.mjs");
+const result = spawnSync(
+	process.execPath,
+	[cspellEntry, "lint", "--no-progress", "--show-context", "pages", "partials", "styles", "scripts"],
+	{encoding: "utf8"}
+);
+
+if (result.stdout) process.stdout.write(result.stdout);
+if (result.stderr) process.stderr.write(result.stderr);
+if (result.error) console.error(result.error.message);
+if (result.status !== 0) {
+	console.warn(`Warning: cspell exited with code ${result.status ?? "unknown"}`);
+}

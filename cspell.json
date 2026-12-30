@@ -9,8 +9,8 @@
 		"blockbench",
 		"colour",
 		"colours",
-		"patred", 
-		"fonticons", 
+		"patred",
+		"fonticons",
 		"fontawesome",
 		"junkboy",
 		"inertify",
@@ -43,6 +43,11 @@
 		"minecon",
 		"minecoin",
 		"woodsword",
-		"splitscroller"
+		"splitscroller",
+		"discordlogo",
+		"pressable",
+		"bottombanner",
+		"mobilesmaller",
+		"negmargin"
 	]
 }

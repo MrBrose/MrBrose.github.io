@@ -116,7 +116,7 @@ class Particles {
 	}
 
 	renderCanvas(timeStamp) {
-		let dt = Math.min(timeStamp - this.previousTimeStamp, 50); // cap the time step so particles dont jump off the screen after returning to the tab
+		let dt = Math.min(timeStamp - this.previousTimeStamp, 50); // cap the time step so particles don't jump off the screen after returning to the tab
 		if (this.previousTimeStamp === undefined){
 			this.previousTimeStamp=timeStamp;
 			window.requestAnimationFrame(this.frame);
@@ -158,7 +158,7 @@ class Particles {
 		let Vy = (p.Y - y);
 		
 		let dist = Math.sqrt(Vx*Vx + Vy*Vy);
-		if (dist === 0) return; // if the cursor is exactly on a particle dont move it otherwise it would be nan
+		if (dist === 0) return; // if the cursor is exactly on a particle don't move it otherwise it would be nan
 		let unitX = Vx/dist;
 		let unitY = Vy/dist;
 
